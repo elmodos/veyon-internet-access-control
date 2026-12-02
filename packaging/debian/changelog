@@ -1,3 +1,9 @@
+veyon-plugin-internetaccesscontrol (0.0.2) unstable; urgency=medium
+
+  * Build for Veyon 4.11.6, which only loads plugins built for exactly its version.
+
+ -- elmodos <offnormal@gmail.com>  Wed, 02 Dec 2026 12:00:00 +0200
+
 veyon-plugin-internetaccesscontrol (0.0.1) unstable; urgency=medium
 
   * Initial release.

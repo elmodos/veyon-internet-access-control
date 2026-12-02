@@ -1,7 +1,7 @@
 # Builds the package from this repository checkout: cd packaging/arch && makepkg -si
 # Veyon 4.11 is available for Arch as veyon-bin in the AUR.
 pkgname=veyon-plugin-internetaccesscontrol
-pkgver=0.0.1
+pkgver=0.0.2
 pkgrel=1
 _veyonver=4.11.6
 pkgdesc="Veyon plugin for blocking internet access on managed computers"
