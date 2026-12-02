@@ -1,5 +1,5 @@
 %global plugin_name internetaccesscontrol
-%global veyon_version 4.11.4
+%global veyon_version 4.11.6
 %global veyon_plugindir %{_libdir}/veyon
 
 Name:           veyon-plugin-internetaccesscontrol
@@ -10,7 +10,7 @@ Summary:        Veyon plugin for blocking internet access on managed computers
 License:        MIT
 # created with: git archive --prefix=%%{name}-%%{version}/ -o %%{name}-%%{version}.tar.gz HEAD
 Source0:        %{name}-%{version}.tar.gz
-# only the headers are used; must match the minor version of the installed Veyon
+# only the headers are used; must match the installed Veyon version exactly
 Source1:        https://github.com/veyon/veyon/archive/refs/tags/v%{veyon_version}.tar.gz#/veyon-%{veyon_version}.tar.gz
 
 BuildRequires:  cmake >= 3.21
@@ -25,8 +25,8 @@ BuildRequires:  cmake(Qt6Test)
 # provides libveyon-core.so to link against
 BuildRequires:  veyon
 
-# Veyon plugins are tied to the minor series they were built against
-Requires:       (veyon >= 4.11 with veyon < 4.12)
+# Veyon >= 4.11.6 only loads plugins built for exactly its own version (major.minor.patch)
+Requires:       (veyon >= %{veyon_version} with veyon < 4.11.7)
 
 %description
 Internet Access Control adds a "Block Internet" button to Veyon Master. On

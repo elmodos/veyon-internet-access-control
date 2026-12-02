@@ -34,6 +34,8 @@ jobs:
           cmake=$(sed -nE 's/^set\(VEYON_VERSION "([0-9.]+)".*/\1/p' CMakeLists.txt)
           spec=$(sed -nE 's/^%global veyon_version (\S+)/\1/p' packaging/fedora/*.spec)
           arch=$(sed -nE 's/^_veyonver=(\S+)/\1/p' packaging/arch/PKGBUILD)
+          debian=$(sed -nE 's/^Depends: veyon \(>= ([0-9.]+)\).*/\1/p' packaging/debian/control)
+          nsis=$(sed -nE 's/^!define VEYON_SERIES "([0-9.]+)\."/\1/p' packaging/windows/installer.nsi)
           workflows=$(sed -nE 's/^\s+VEYON_VERSION: (\S+)/\1/p' .github/workflows/*.yml | sort -u | tr '\n' ' ')
-          echo "CMake $cmake, Fedora $spec, Arch $arch, workflows $workflows"
-          [ $(echo $cmake $spec $arch $workflows | tr ' ' '\n' | sort -u | wc -l) -eq 1 ] || { echo "::error::Veyon version numbers differ"; exit 1; }
+          echo "CMake $cmake, Fedora $spec, Arch $arch, Debian $debian, NSIS $nsis, workflows $workflows"
+          [ $(echo $cmake $spec $arch $debian $nsis $workflows | tr ' ' '\n' | sort -u | wc -l) -eq 1 ] || { echo "::error::Veyon version numbers differ"; exit 1; }

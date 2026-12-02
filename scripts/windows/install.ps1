@@ -33,8 +33,8 @@ if (-not (Test-Path $DllPath)) {
 
 $veyonVersion = (Get-Item (Join-Path $veyonPath "veyon-core.dll")).VersionInfo.ProductVersion
 Write-Host "[+] Veyon $veyonVersion found in $veyonPath"
-if ($veyonVersion -notlike "4.11.*") {
-    Write-Warning "This plugin was built for Veyon 4.11 and may not load with Veyon $veyonVersion."
+if ($veyonVersion -notlike "4.11.6*") {
+    Write-Warning "This plugin was built for Veyon 4.11.6 and will not be loaded by Veyon $veyonVersion."
 }
 
 $pluginsDir = Join-Path $veyonPath "plugins"

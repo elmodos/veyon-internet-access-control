@@ -10,7 +10,7 @@ A [Veyon](https://veyon.io) plugin that adds a **Block Internet / Unblock Intern
 
 - Managed computers (Veyon Server): **Windows 10/11** (the firewall backend is Windows-only).
 - Supervisor computer (Veyon Master): Windows or **Linux** (Fedora, Debian/Ubuntu/Mint, Arch).
-- Veyon **4.11.x** on all computers. Plugins are tied to Veyon's minor version.
+- Veyon **4.11.6** on all computers. Since 4.11.6, Veyon only loads plugins built for exactly its own version, so every Veyon update needs a plugin built for the new version.
 - User interface in English and Ukrainian. The language follows the Veyon UI language.
 
 ## How it works
@@ -49,14 +49,14 @@ Install the plugin on the **supervisor computer and on every managed computer**.
 
 The same plugin file serves Veyon Master, Veyon Configurator and Veyon Server, so install it the same way on every Windows computer. On the supervisor computer, restart Veyon Master afterwards.
 
-**Installer (recommended):** download `veyon-internet-access-control-<version>-win64-setup.exe` from the releases and run it. It finds the Veyon installation, checks that it is Veyon 4.11, puts the plugin into the Veyon `plugins` directory and restarts the Veyon service. The plugin appears in *Apps & features*, where it can be uninstalled again; uninstalling also removes all firewall rules of the plugin. For remote or mass deployment, run as administrator:
+**Installer (recommended):** download `veyon-internet-access-control-<version>-win64-setup.exe` from the releases and run it. It finds the Veyon installation, checks that it is Veyon 4.11.6, puts the plugin into the Veyon `plugins` directory and restarts the Veyon service. The plugin appears in *Apps & features*, where it can be uninstalled again; uninstalling also removes all firewall rules of the plugin. For remote or mass deployment, run as administrator:
 
 ```bat
 veyon-internet-access-control-0.0.1-win64-setup.exe /S
 "C:\Program Files\Veyon Internet Access Control\uninstall.exe" /S
 ```
 
-A silent installation is aborted if the installed Veyon isn't 4.11.
+A silent installation is aborted if the installed Veyon isn't 4.11.6.
 
 **Scripts:** alternatively download `veyon-internet-access-control-win64.zip`, unpack it and double-click `install.cmd`, or run `powershell -ExecutionPolicy Bypass -File install.ps1` as administrator. `uninstall.cmd` / `uninstall.ps1` remove the plugin and its firewall rules.
 
@@ -94,7 +94,7 @@ Requirements:
 - Qt ≥ 6.4 (Core, Gui, Widgets, Network, LinguistTools)
 - an installed Veyon providing `libveyon-core.so` / `veyon-core.dll`
 
-The Veyon headers are downloaded automatically for `VEYON_VERSION` (default `4.11.4`), unless you set `VEYON_SOURCE_DIR`.
+The Veyon headers are downloaded automatically for `VEYON_VERSION` (default `4.11.6`), unless you set `VEYON_SOURCE_DIR`.
 
 ```sh
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DIAC_BUILD_TESTS=ON

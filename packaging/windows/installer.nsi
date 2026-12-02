@@ -27,7 +27,8 @@ Unicode true
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\VeyonInternetAccessControl"
 ; written by the Veyon installer (32 bit registry view, as the Veyon installer doesn't use SetRegView)
 !define VEYON_UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\Veyon"
-!define VEYON_MINOR_SERIES "4.11."
+; Veyon >= 4.11.6 only loads plugins built for exactly its own version (DisplayVersion is e.g. 4.11.6.0)
+!define VEYON_SERIES "4.11.6."
 ; makensis changes into the directory of this script
 !define SRC "..\.."
 
@@ -77,10 +78,10 @@ LangString AdminRequired ${LANG_ENGLISH} "Please run the installer with administ
 LangString AdminRequired ${LANG_UKRAINIAN} "Запустіть інсталятор із правами адміністратора."
 LangString Requires64Bit ${LANG_ENGLISH} "This plugin requires 64-bit Windows and the 64-bit version of Veyon."
 LangString Requires64Bit ${LANG_UKRAINIAN} "Цей плагін потребує 64-бітної Windows і 64-бітної версії Veyon."
-LangString VeyonNotFound ${LANG_ENGLISH} "Veyon was not found. Please install Veyon ${VEYON_MINOR_SERIES}x first."
-LangString VeyonNotFound ${LANG_UKRAINIAN} "Veyon не знайдено. Спершу встановіть Veyon ${VEYON_MINOR_SERIES}x."
-LangString VeyonVersionMismatch ${LANG_ENGLISH} "This plugin was built for Veyon ${VEYON_MINOR_SERIES}x, but Veyon $0 is installed. The plugin will probably not be loaded.$\n$\nInstall anyway?"
-LangString VeyonVersionMismatch ${LANG_UKRAINIAN} "Цей плагін зібрано для Veyon ${VEYON_MINOR_SERIES}x, а встановлено Veyon $0. Найімовірніше, плагін не завантажиться.$\n$\nВсе одно встановити?"
+LangString VeyonNotFound ${LANG_ENGLISH} "Veyon was not found. Please install Veyon ${VEYON_SERIES}x first."
+LangString VeyonNotFound ${LANG_UKRAINIAN} "Veyon не знайдено. Спершу встановіть Veyon ${VEYON_SERIES}x."
+LangString VeyonVersionMismatch ${LANG_ENGLISH} "This plugin was built for Veyon ${VEYON_SERIES}x, but Veyon $0 is installed. The plugin will probably not be loaded.$\n$\nInstall anyway?"
+LangString VeyonVersionMismatch ${LANG_UKRAINIAN} "Цей плагін зібрано для Veyon ${VEYON_SERIES}x, а встановлено Veyon $0. Найімовірніше, плагін не завантажиться.$\n$\nВсе одно встановити?"
 LangString StoppingService ${LANG_ENGLISH} "Stopping the Veyon service..."
 LangString StoppingService ${LANG_UKRAINIAN} "Зупинка служби Veyon..."
 LangString StartingService ${LANG_ENGLISH} "Starting the Veyon service..."
@@ -136,10 +137,10 @@ Function .onInit
 	${EndIf}
 
 	ReadRegStr $0 ${REG_ROOT} "${VEYON_UNINSTALL_KEY}" "DisplayVersion"
-	StrLen $1 "${VEYON_MINOR_SERIES}"
+	StrLen $1 "${VEYON_SERIES}"
 	StrCpy $2 $0 $1
 	${If} $0 != ""
-	${AndIf} $2 != "${VEYON_MINOR_SERIES}"
+	${AndIf} $2 != "${VEYON_SERIES}"
 		; silent installations are aborted, as the plugin would not work anyway
 		MessageBox MB_ICONEXCLAMATION|MB_YESNO "$(VeyonVersionMismatch)" /SD IDNO IDYES versionAccepted
 		SetErrorLevel 3

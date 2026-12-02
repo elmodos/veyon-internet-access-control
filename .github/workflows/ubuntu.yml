@@ -10,7 +10,7 @@ on:
 
 env:
   # keep in sync with CMakeLists.txt, checked by version.yml
-  VEYON_VERSION: 4.11.4
+  VEYON_VERSION: 4.11.6
 
 jobs:
   ubuntu:

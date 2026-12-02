@@ -13,10 +13,10 @@ set(CMAKE_AUTORCC ON)
 
 option(IAC_BUILD_TESTS "Build unit tests" OFF)
 
-set(VEYON_VERSION "4.11.4" CACHE STRING
+set(VEYON_VERSION "4.11.6" CACHE STRING
 	"Veyon release whose headers are downloaded if VEYON_SOURCE_DIR is not set")
 set(VEYON_SOURCE_DIR "" CACHE PATH
-	"Veyon source tree providing the headers (core/src); must match the installed Veyon minor version")
+	"Veyon source tree providing the headers (core/src); must match the installed Veyon version exactly")
 set(VEYON_LIBRARY_DIR "" CACHE PATH
 	"Directory containing libveyon-core.so / veyon-core.dll (searched in default locations if empty)")
 set(VEYON_PLUGIN_DIR "" CACHE PATH
@@ -45,6 +45,20 @@ set(VEYON_INCLUDE_DIR "${VEYON_SOURCE_DIR}/core/src")
 if(NOT EXISTS "${VEYON_INCLUDE_DIR}/VeyonCore.h")
 	message(FATAL_ERROR "Veyon headers not found in ${VEYON_INCLUDE_DIR}")
 endif()
+
+# Veyon >= 4.11.6 only loads plugins built for exactly its own version, which the plugin reports via
+# veyonPluginBuildVersion(). Take the version from the Veyon sources the headers come from.
+file(STRINGS "${VEYON_SOURCE_DIR}/CMakeLists.txt" veyon_version_lines
+	REGEX "^[ \t]*set\\(VERSION_(MAJOR|MINOR|PATCH) [0-9]+\\)")
+foreach(component MAJOR MINOR PATCH)
+	if(NOT veyon_version_lines MATCHES "VERSION_${component} ([0-9]+)")
+		message(FATAL_ERROR "Cannot read the Veyon version from ${VEYON_SOURCE_DIR}/CMakeLists.txt")
+	endif()
+	set(VEYON_SOURCE_VERSION_${component} "${CMAKE_MATCH_1}")
+endforeach()
+set(VEYON_PLUGIN_BUILD_VERSION
+	"${VEYON_SOURCE_VERSION_MAJOR}.${VEYON_SOURCE_VERSION_MINOR}.${VEYON_SOURCE_VERSION_PATCH}")
+message(STATUS "Building the plugin for Veyon ${VEYON_PLUGIN_BUILD_VERSION}")
 
 # Veyon core library
 
@@ -104,6 +118,10 @@ add_library(internetaccesscontrol MODULE
 	src/NetworkRanges.h
 	src/backends/NoopFirewallBackend.h
 	resources/internetaccesscontrol.qrc)
+
+configure_file(cmake/VeyonPluginBuildVersion.cpp.in
+	"${CMAKE_CURRENT_BINARY_DIR}/VeyonPluginBuildVersion.cpp" @ONLY)
+target_sources(internetaccesscontrol PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/VeyonPluginBuildVersion.cpp")
 
 # Firewall backends - see CONTRIBUTING.md for adding one for another platform
 if(WIN32)
