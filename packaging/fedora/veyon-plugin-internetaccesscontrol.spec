@@ -3,7 +3,7 @@
 %global veyon_plugindir %{_libdir}/veyon
 
 Name:           veyon-plugin-internetaccesscontrol
-Version:        0.0.2
+Version:        0.0.3
 Release:        1%{?dist}
 Summary:        Veyon plugin for blocking internet access on managed computers
 
@@ -69,6 +69,9 @@ fi
 %{veyon_plugindir}/%{plugin_name}.so
 
 %changelog
+* Mon Dec 14 2026 elmodos <offnormal@gmail.com> - 0.0.3-1
+- Build for Veyon 4.11.7
+
 * Wed Dec 02 2026 elmodos <offnormal@gmail.com> - 0.0.2-1
 - Build for Veyon 4.11.6, which only loads plugins built for exactly its version
 
