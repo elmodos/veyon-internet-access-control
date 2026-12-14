@@ -26,6 +26,9 @@ jobs:
           version: ${{ env.WINDOWS_QT_VERSION }}
           arch: win64_mingw
           tools: tools_ninja tools_mingw1310
+          # Qt 6.12 changed the layout of the Qt download repository, which aqtinstall 3.3.0 can't read;
+          # drop this once a newer aqtinstall is released
+          aqtsource: git+https://github.com/miurahr/aqtinstall.git@4c759852b1108cc801d8e24979136b895b5155d4
 
       - name: Extract Veyon binaries
         shell: bash
