@@ -27,8 +27,8 @@ Unicode true
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\VeyonInternetAccessControl"
 ; written by the Veyon installer (32 bit registry view, as the Veyon installer doesn't use SetRegView)
 !define VEYON_UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\Veyon"
-; Veyon >= 4.11.6 only loads plugins built for exactly its own version (DisplayVersion is e.g. 4.11.6.0)
-!define VEYON_SERIES "4.11.6."
+; Veyon >= 4.11.6 only loads plugins built for exactly its own version (DisplayVersion is e.g. 4.11.7.0)
+!define VEYON_SERIES "4.11.7."
 ; makensis changes into the directory of this script
 !define SRC "..\.."
 

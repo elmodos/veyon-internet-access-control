@@ -10,9 +10,9 @@ on:
 
 env:
   # keep in sync with CMakeLists.txt, checked by version.yml
-  VEYON_VERSION: 4.11.6
+  VEYON_VERSION: 4.11.7
   # must match the Qt version bundled with the Veyon Windows installer, otherwise Veyon Master crashes
-  WINDOWS_QT_VERSION: 6.10.3
+  WINDOWS_QT_VERSION: 6.12.1
 
 jobs:
   windows:

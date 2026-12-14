@@ -3,16 +3,16 @@
 pkgname=veyon-plugin-internetaccesscontrol
 pkgver=0.0.2
 pkgrel=1
-_veyonver=4.11.6
+_veyonver=4.11.7
 pkgdesc="Veyon plugin for blocking internet access on managed computers"
 arch=('x86_64')
 license=('MIT')
 # Veyon >= 4.11.6 only loads plugins built for exactly its own version (major.minor.patch)
-depends=("veyon>=${_veyonver}" 'veyon<4.11.7' 'qt6-base')
+depends=("veyon>=${_veyonver}" 'veyon<4.11.8' 'qt6-base')
 makedepends=('cmake' 'ninja' 'qt6-tools')
 # only the headers are used
 source=("veyon-${_veyonver}.tar.gz::https://github.com/veyon/veyon/archive/refs/tags/v${_veyonver}.tar.gz")
-sha256sums=('c2f06bf70d9295bb823a861d9ea41768e48b485efcfdbf3d3cf1746686b258c2')
+sha256sums=('99bfa4eeeb824e4951e43e9f2ceed7cee355f45b2c3805857ad03427c3a3f797')
 
 _srcroot="$(realpath "${startdir}/../..")"
 

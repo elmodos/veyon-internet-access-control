@@ -13,7 +13,7 @@ set(CMAKE_AUTORCC ON)
 
 option(IAC_BUILD_TESTS "Build unit tests" OFF)
 
-set(VEYON_VERSION "4.11.6" CACHE STRING
+set(VEYON_VERSION "4.11.7" CACHE STRING
 	"Veyon release whose headers are downloaded if VEYON_SOURCE_DIR is not set")
 set(VEYON_SOURCE_DIR "" CACHE PATH
 	"Veyon source tree providing the headers (core/src); must match the installed Veyon version exactly")

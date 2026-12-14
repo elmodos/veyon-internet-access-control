@@ -1,5 +1,5 @@
 %global plugin_name internetaccesscontrol
-%global veyon_version 4.11.6
+%global veyon_version 4.11.7
 %global veyon_plugindir %{_libdir}/veyon
 
 Name:           veyon-plugin-internetaccesscontrol
@@ -26,7 +26,7 @@ BuildRequires:  cmake(Qt6Test)
 BuildRequires:  veyon
 
 # Veyon >= 4.11.6 only loads plugins built for exactly its own version (major.minor.patch)
-Requires:       (veyon >= %{veyon_version} with veyon < 4.11.7)
+Requires:       (veyon >= %{veyon_version} with veyon < 4.11.8)
 
 %description
 Internet Access Control adds a "Block Internet" button to Veyon Master. On
